@@ -4,7 +4,7 @@ Using hw3 as an example.
 
 * The directories are named after students' usernames
 
-```
+```bash
 root@hades01 /h/i/t/g/hw3# pwd
 /home/ipc20/ta/grading/hw3
 root@hades01 /h/i/t/g/hw3# tree .
@@ -18,17 +18,36 @@ root@hades01 /h/i/t/g/hw3# tree .
 │   └── report.pdf
 ```
 
-### Set permissions so that, all users can only read their own source code (no write, no reading others)
+### Drop permissions
 
-(in `/home/ipc20/ta/grading/hw3`, as root)
+* Run in `/home/ipc20/ta/grading/hw3`
+* Run as root
 
-```
+```bash
 chown -R root:root .
 chmod -R g-rwx,o-rwx .
 chmod 755 .
+```
+
+### Add permissions to each user to read their own files.
+
+* Run in `/home/ipc20/ta/grading/hw3`
+* Run as root
+
+```bash
 for d in *
 do
   setfacl -R -m u:$d:rX $d
+done
+```
+
+On systems where users have a group with a same name (such as `apollo31` as of 2020 spring), the following can be used instead:
+
+```bash
+for d in *
+do
+  chown -R root:$d $d
+  chmod -R g+rX $d
 done
 ```
 
@@ -38,7 +57,7 @@ done
 * use any address as you wish
 * (optional) don't run as root
 
-```
+```bash
 mkdir config
 vim config/hw3-grading.toml
 ./sb --address localhost:8989
@@ -52,8 +71,8 @@ vim config/hw3-grading.toml
 * Pass the `--address` for `sb` as `--server` to `xjudge`
 * You can of course change the options to `xjudge`, see `xjudge --help`
 
-```
-sudo -iu $u /usr/local/bin/xjudge --median-of=5 --homework=hw3-grading -C `realpath $u`
+```bash
+sudo -iu $u /usr/local/bin/xjudge --median-of=5 --homework=hw3-grading --server=localhost:8989 -C `realpath $u`
 ```
 
 ### After finish running, export the results to Google Spreadsheet
