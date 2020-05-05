@@ -1,5 +1,7 @@
 Using hw3 as an example.
 
+### Prepare the hidden testcase and the hidden runner
+
 ### Gather everyone's source code to `/home/ipc20/ta/grading/hw3`
 
 * The directories are named after students' usernames
@@ -55,6 +57,7 @@ done
 
 * run anywhere as you wish
 * use any address as you wish
+* remember to set the hidden runner in the `.toml` file
 * (optional) don't run as root
 
 ```bash
