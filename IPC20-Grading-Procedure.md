@@ -29,7 +29,7 @@ chmod -R g-rwx,o-rwx .
 chmod 755 .
 ```
 
-### Add permissions to each user to read their own files.
+### Add permissions to each user to read their own files
 
 * Run in `/home/ipc20/ta/grading/hw3`
 * Run as root
@@ -51,7 +51,7 @@ do
 done
 ```
 
-### Set up the temporary scoreboard server.
+### Set up the temporary scoreboard server
 
 * run anywhere as you wish
 * use any address as you wish
