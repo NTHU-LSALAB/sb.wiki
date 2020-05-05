@@ -56,7 +56,7 @@ vim config/hw3-grading.toml
 sudo -iu $u /usr/local/bin/xjudge --median-of=5 --homework=hw3-grading -C `realpath $u`
 ```
 
-### After finish running, export the results to google spreadsheet
+### After finish running, export the results to Google Spreadsheet
 
 Here's an example formula:
 
